@@ -55,13 +55,13 @@ The `$PATH` environment variable is an ordered, colon-separated list of director
 
 ### 1. Left-to-Right Precedence Rule
 When a command is executed without an absolute prefix (`/`), the shell evaluates directory paths strictly from left to right:
-* If a directory at the beginning of `$PATH` contains an executable matching the requested name, execution triggers immediately.
-* Remaining directories are discarded.
-* Prepending (`export PATH=/tmp:$PATH`) guarantees that user-controlled directories supersede trusted system directories (`/bin`, `/usr/bin`).
+- If a directory at the beginning of `$PATH` contains an executable matching the requested name, execution triggers immediately.
+- Remaining directories are discarded.
+- Prepending (`export PATH=/tmp:$PATH`) guarantees that user-controlled directories supersede trusted system directories (`/bin`, `/usr/bin`).
 
 ### 2. Dangerous Programmatic Execution: `system()` vs `execve()`
-* **Vulnerable Pattern (`system("thm")`):** Spawns a subshell (`/bin/sh -c`) that inherits the calling user's runtime environment, including the manipulated `$PATH`.
-* **Secure Pattern (`execve("/usr/bin/thm", ...)`):** Interacts directly with the kernel syscall interface, executing a strictly hardcoded absolute path without shell parsing or environment variable dependency.
+- **Vulnerable Pattern (`system("thm")`):** Spawns a subshell (`/bin/sh -c`) that inherits the calling user's runtime environment, including the manipulated `$PATH`.
+- **Secure Pattern (`execve("/usr/bin/thm", ...)`):** Interacts directly with the kernel syscall interface, executing a strictly hardcoded absolute path without shell parsing or environment variable dependency.
 
 ### 3. SUID Privilege Preservation (`bash -p`)
 Modern implementations of `/bin/bash` detect when the Real User ID (RUID) does not match the Effective User ID (EUID). By default, Bash drops elevated privileges back to the calling user. Passing the `-p` (privileged) flag forces Bash to maintain EUID 0 and prevent credential shedding.
@@ -139,8 +139,8 @@ GLIBC_2.2.5
 ```
 
 **Triage Analysis:**
-* The binary invokes `setuid(0)` followed by `system()`.
-* The utility argument passed to `system()` is the bare string `thm` rather than a fully qualified absolute path (`/usr/bin/thm`).
+- The binary invokes `setuid(0)` followed by `system()`.
+- The utility argument passed to `system()` is the bare string `thm` rather than a fully qualified absolute path (`/usr/bin/thm`).
 
 ---
 
@@ -213,7 +213,7 @@ cat /home/ubuntu/flag6.txt
 
 **Example output:**
 ```text
-THM-736628929
+THM-[REDACTED]
 ```
 
 ---
@@ -270,16 +270,16 @@ sudo chmod 700 /home/*
 
 ## 📝 My Lab Notes
 
-* **Prepend vs. Append:** The syntax `export PATH=/tmp:$PATH` (prepending) is mandatory. Appending (`export PATH=$PATH:/tmp`) places the payload directory at the end of the search chain, causing legitimate system utilities to trigger first if a binary with the same name exists.
-* **Execution Mask Pitfall:** Forgetting `chmod +x` on the dropped payload causes the shell to return `Permission denied`, breaking the attack chain.
-* **Privilege Drop Evasion:** Using `/bin/bash` without `-p` results in privilege shedding where EUID reverts to 1000 (`karen`).
+- **Prepend vs. Append:** The syntax `export PATH=/tmp:$PATH` (prepending) is mandatory. Appending (`export PATH=$PATH:/tmp`) places the payload directory at the end of the search chain, causing legitimate system utilities to trigger first if a binary with the same name exists.
+- **Execution Mask Pitfall:** Forgetting `chmod +x` on the dropped payload causes the shell to return `Permission denied`, breaking the attack chain.
+- **Privilege Drop Evasion:** Using `/bin/bash` without `-p` results in privilege shedding where EUID reverts to 1000 (`karen`).
 
 ---
 
 ## 💡 Key Takeaways
-* Never trust environmental variables in privileged security contexts.
-* Unanchored relative command calls inside SUID binaries are equivalent to arbitrary code execution.
-* Inspecting compiled binaries with `strings` provides immediate visibility into underlying system calls and binary targets.
+- Never trust environmental variables in privileged security contexts.
+- Unanchored relative command calls inside SUID binaries are equivalent to arbitrary code execution.
+- Inspecting compiled binaries with `strings` provides immediate visibility into underlying system calls and binary targets.
 
 ---
 
