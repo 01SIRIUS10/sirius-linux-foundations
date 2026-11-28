@@ -22,13 +22,13 @@ This is my personal documentation for mastering Linux. I started with the basics
 | :--- | :--- | :--- | :--- |
 | **01** | Linux 101 | TCM Security & THM Pre-Security Path | ✅ Done |
 | **02** | Wargames | OverTheWire Bandit (Levels 0 → 33) | ✅ Done |
-| **03** | PrivEsc | THM Linux Privilege Escalation Path | 🔄 In Progress |
+| **03** | PrivEsc | THM Linux Privilege Escalation Path | ✅ Done |
 
 ---
 
 ## 🚀 Privilege Escalation Labs
 Detailed walk-throughs for different privilege escalation vectors. 
-**Active sprint: 9 / 10 labs completed**
+**Active sprint: 10 / 10 labs completed**
 
 | # | Vector | Core Concept / Tools | Status | Documentation |
 |:--|:---|:---|:---|:---|
@@ -41,7 +41,7 @@ Detailed walk-throughs for different privilege escalation vectors.
 | 07 | Cron Jobs | Writable Scripts, SUID Bash Drop, `backup.sh` | ✅ Done | [Read →](./03-privilege-escalation/07-cron-jobs.md) |
 | 08 | PATH Variable | `$PATH` Hijacking, `system("thm")`, Unquoted Binaries | ✅ Done | [Read →](./03-privilege-escalation/08-path-variable.md) |
 | 09 | NFS Root Squashing | `no_root_squash`, Remote RPC Mount, SUID Injection | ✅ Done | [Read →](./03-privilege-escalation/09-nfs-root-squashing.md) |
-| 10 | Capstone Challenge | Comprehensive PrivEsc & Master Triage Runbook | ⬜ Up Next | — |
+| 10 | Capstone Challenge | Comprehensive PrivEsc & Master Triage Runbook | ✅ Done | [Read →](./03-privilege-escalation/10-capstone-challenge.md) |
 
 ---
 
@@ -56,9 +56,9 @@ Every lab write-up follows a strict structure to ensure deep understanding:
 
 ## 📍 Where This Fits
 This repository is **Stop #2** in my cybersecurity journey.
-*   **Stop #1:** [SIRIUS-Net-Zero](https://github.com/01SIRIUS10/SIRIUS-Net-Zero) (Networking Basics)
-*   **Stop #2:** **sirius-linux-foundations** (Linux & PrivEsc) 📍
-*   **Stop #3:** [SIRIUS-Python-Journey](https://github.com/01SIRIUS10/SIRIUS-Python-Journey) (Security Tooling)
+-   **Stop #1:** [SIRIUS-Net-Zero](https://github.com/01SIRIUS10/SIRIUS-Net-Zero) (Networking Basics)
+-   **Stop #2:** **sirius-linux-foundations** (Linux & PrivEsc) 📍
+-   **Stop #3:** [SIRIUS-Python-Journey](https://github.com/01SIRIUS10/SIRIUS-Python-Journey) (Security Tooling)
 
 ---
 <div align="center">
