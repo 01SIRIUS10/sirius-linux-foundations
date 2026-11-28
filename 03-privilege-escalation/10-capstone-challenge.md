@@ -133,11 +133,11 @@ ls
 mkdir rootflag
 cd rootflag/
 touch flag2.txt
-echo THM-168824782390238 > flag2.txt 
+echo THM-[REDACTED] > flag2.txt 
 cat flag2.txt 
 ...
 ```
-**Flag 2 Extracted:** `THM-168824782390238`
+**Flag 2 Extracted:** `THM-[REDACTED]`
 
 ### Step 2: Reconnaissance of User Missy's Operational History
 Reading `missy`'s command history to identify the location of Flag 1:
@@ -170,9 +170,9 @@ Directly targeting the discovered path using the SUID reader:
 base64 /home/missy/Documents/flag1.txt | base64 --decode
 ```
 ```text
-THM-42828719920544
+THM-[REDACTED]
 ```
-**Flag 1 Extracted:** `THM-42828719920544`
+**Flag 1 Extracted:** `THM-[REDACTED]`
 
 ---
 
@@ -233,8 +233,8 @@ Avoid granting sudo permissions on binaries supporting arbitrary command executi
 - **Vulnerable Primitive:** SUID bit set on `/usr/bin/base64`.
 - **Traversal Insight:** `find / -name "flag1.txt"` failed because low-privilege `leonard` lacked execute (`x`) permissions on `/home/missy`.
 - **Pragmatic Bypass:** Rather than cracking Missy's password hash (`chocolate`) and exploiting `sudo find`, querying the `.bash_history` files directly yielded both flags with minimal noise.
-- **Flag 1:** `THM-42828719920544`
-- **Flag 2:** `THM-168824782390238`
+- **Flag 1:** `THM-[REDACTED]`
+- **Flag 2:** `THM-[REDACTED]`
 
 ---
 
@@ -246,5 +246,5 @@ Avoid granting sudo permissions on binaries supporting arbitrary command executi
 ---
 
 ## 🧭 Navigation
-- ⬅️ Previous Lab: `09-nfs-root-squashing.md`
-- 🏠 Privilege Escalation Home: `README.md`
+- ⬅️ Previous Lab: [09-nfs-root-squashing.md](09-nfs-root-squashing.md)
+- 🏠 Privilege Escalation Home: [README.md](README.md)
