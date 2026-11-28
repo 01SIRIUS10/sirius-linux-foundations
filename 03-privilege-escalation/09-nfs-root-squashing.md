@@ -159,7 +159,7 @@ cat /home/ubuntu/flag7.txt
 ```
 
 ```text
-THM-89384012
+THM-[REDACTED]
 ```
 
 ---
@@ -230,7 +230,7 @@ sudo ufw deny 2049
 - **Shares Discovered:** 3 mountable exports (`/home/backup`, `/tmp`, `/home/ubuntu/sharedfolder`).
 - **Vulnerable Parameter:** All 3 shares exposed `no_root_squash`.
 - **Linker Compatibility Pivot:** Cross-compiling C payloads from modern distributions (Kali glibc 2.34) failed on the target due to missing symbols. Copying the target's native `/bin/bash` directly into the NFS mount and applying `chown root:root` + `chmod +xs` bypassed all ABI compatibility issues cleanly.
-- **Flag 7:** `THM-89384012` located at `/home/ubuntu/flag7.txt`.
+- **Flag 7:** `THM-[REDACTED]` located at `/home/ubuntu/flag7.txt`.
 
 ---
 
