@@ -1,4 +1,4 @@
- <img src="https://raw.githubusercontent.com/01SIRIUS10/01SIRIUS10/main/Banner.png" width="100%" alt="SIRIUS Banner" />
+<img src="https://raw.githubusercontent.com/01SIRIUS10/01SIRIUS10/main/Banner.png" width="100%" alt="SIRIUS Banner" />
 
 # Lab 07: Scheduled Automation & Cron Jobs Privilege Escalation
 
@@ -106,10 +106,10 @@ PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 47 6	* * 7	root	test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.weekly )
 52 6	1 * *	root	test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.monthly )
 #
-* * * * * root /antivirus.sh
-* * * * * root antivirus.sh
-* * * * * root /home/karen/backup.sh
-* * * * * root /tmp/test.py
+- * * * * root /antivirus.sh
+- * * * * root antivirus.sh
+- * * * * root /home/karen/backup.sh
+- * * * * root /tmp/test.py
 ```
 
 **Key Findings:**
@@ -220,7 +220,7 @@ cat /home/ubuntu/flag5.txt
 Example output:
 
 ```text
-THM-3829182
+THM-[REDACTED]
 ```
 
 ### Phase 4: Shadow Database Extraction & Cryptanalysis
@@ -309,7 +309,7 @@ Audit `/etc/crontab` entries to ensure absolute paths are declared across all sc
 
 ```text
 # Hardened Crontab Entry
-* * * * * root /usr/local/bin/backup.sh
+- * * * * root /usr/local/bin/backup.sh
 ```
 
 ### 3. Enforce Strong PAM Credential Policies
