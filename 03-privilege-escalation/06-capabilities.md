@@ -7,7 +7,7 @@
 ---
 
 ## 🎯 Goal
-Escalate privileges from an unprivileged session (`karen` / UID 1001) to full administrative `root` (UID 0) by auditing POSIX capabilities using `getcap`, weaponizing an anomalous `cap_setuid+ep` capability on an embedded `/home/karen/vim` binary via internal Python runtime invocation, and locating the protected `flag4.txt` (`THM-9349843`).
+Escalate privileges from an unprivileged session (`karen` / UID 1001) to full administrative `root` (UID 0) by auditing POSIX capabilities using `getcap`, weaponizing an anomalous `cap_setuid+ep` capability on an embedded `/home/karen/vim` binary via internal Python runtime invocation, and locating the protected `flag4.txt` (`THM-[REDACTED]`).
 
 ---
 
@@ -15,13 +15,13 @@ Escalate privileges from an unprivileged session (`karen` / UID 1001) to full ad
 
 ### Granular Privilege Division (POSIX Capabilities)
 Historically, Linux enforced a binary privilege model: a process was either unprivileged (UID != 0) or completely privileged (UID == 0). To eliminate over-privileged SUID binaries, Linux kernel 2.2 introduced **Capabilities** (POSIX 1003.1e):
-* The monolithic root authority is partitioned into 40+ distinct, granular units (e.g., `CAP_NET_BIND_SERVICE` for low ports, `CAP_SYS_ADMIN` for system management).
-* This allows system administrators to grant a binary specific capabilities without delegating full root execution.
+- The monolithic root authority is partitioned into 40+ distinct, granular units (e.g., `CAP_NET_BIND_SERVICE` for low ports, `CAP_SYS_ADMIN` for system management).
+- This allows system administrators to grant a binary specific capabilities without delegating full root execution.
 
 ### The Vulnerability: `cap_setuid` on Scriptable Binaries
 The `CAP_SETUID` capability grants a process the ability to arbitrarily alter its process UIDs (real, effective, and saved):
-* When assigned to modular, scriptable binaries like `vim`, `python`, `perl`, or `ruby`, the capability boundary collapses.
-* The application can execute internal instructions calling the `setuid(0)` syscall, instantly granting the process full root context.
+- When assigned to modular, scriptable binaries like `vim`, `python`, `perl`, or `ruby`, the capability boundary collapses.
+- The application can execute internal instructions calling the `setuid(0)` syscall, instantly granting the process full root context.
 
 ```text
 Monolithic Root (SUID)          Partitioned Capabilities
@@ -69,11 +69,11 @@ getcap -r / 2>/dev/null
 ```
 
 ### 3. Capability Analysis Matrix
-* **Total Binaries Found:** `6`
-* **Network Binaries:** `ping`, `traceroute6`, `mtr-packet`, `gst-ptp-helper` (Standard network capabilities, safe).
-* **Exploitable Binaries:** `/home/karen/vim` and `/home/ubuntu/view` possess **`cap_setuid+ep`**.
-  * `e` (Effective): The capability is actively utilized during execution.
-  * `p` (Permitted): The process is authorized to leverage the capability.
+- **Total Binaries Found:** `6`
+- **Network Binaries:** `ping`, `traceroute6`, `mtr-packet`, `gst-ptp-helper` (Standard network capabilities, safe).
+- **Exploitable Binaries:** `/home/karen/vim` and `/home/ubuntu/view` possess **`cap_setuid+ep`**.
+  - `e` (Effective): The capability is actively utilized during execution.
+  - `p` (Permitted): The process is authorized to leverage the capability.
 
 ---
 
@@ -95,7 +95,7 @@ getcap -r / 2>/dev/null
         │
         ├── 4. Confirm root shell: id -> uid=0(root)
         │
-        └── 5. Hunt and extract flag4.txt via find: "THM-9349843"
+        └── 5. Hunt and extract flag4.txt via find: "THM-[REDACTED]"
 ```
 
 ### Step 1: Weaponize `cap_setuid` via Vim Python Engine
@@ -106,11 +106,11 @@ Invoke the capability-enabled `/home/karen/vim` binary with the `-c` argument to
 ```
 
 *Command breakdown:*
-* `/home/karen/vim`: Explicit path to the binary with capabilities (distinct from the system `/usr/bin/vim`).
-* `-c`: Instructs Vim to execute the subsequent command string upon opening.
-* `:py3`: Invocates Vim's internal Python 3 runtime engine.
-* `import os; os.setuid(0);`: Directly leverages the `cap_setuid` kernel capability to reset process UID to `0` (`root`).
-* `os.execl("/bin/sh", ...)`: Replaces the current process with an interactive `/bin/sh` shell.
+- `/home/karen/vim`: Explicit path to the binary with capabilities (distinct from the system `/usr/bin/vim`).
+- `-c`: Instructs Vim to execute the subsequent command string upon opening.
+- `:py3`: Invocates Vim's internal Python 3 runtime engine.
+- `import os; os.setuid(0);`: Directly leverages the `cap_setuid` kernel capability to reset process UID to `0` (`root`).
+- `os.execl("/bin/sh", ...)`: Replaces the current process with an interactive `/bin/sh` shell.
 
 ### Step 2: Session & Privilege Verification
 Confirm UID elevation immediately:
@@ -138,7 +138,7 @@ cat /home/ubuntu/flag4.txt
 
 *Flag output:*
 ```text
-THM-9349843
+THM-[REDACTED]
 ```
 
 ---
@@ -164,9 +164,9 @@ THM-9349843
 
 ## 📝 My Lab Notes
 
-* **The Triage Runbook in Action:** When `sudo -l` threw the classic *"This incident will be reported"* barrier, following the structured methodology immediately directed me to `getcap -r / 2>/dev/null` without wasting time.
-* **Never Memorize Payloads:** The Vim capability payload isn't something to memorize. The engineering skill is identifying `vim` + `cap_setuid`, knowing GTFOBins holds the trigger syntax, and understanding *why* the Python runtime is exploited.
-* **The `find` Discipline:** When standard path assumptions fail (`/root/flag4.txt`), an engineer doesn't stop—they deploy `find / -name "flag4*" 2>/dev/null` to locate the artifact dynamically.
+- **The Triage Runbook in Action:** When `sudo -l` threw the classic *"This incident will be reported"* barrier, following the structured methodology immediately directed me to `getcap -r / 2>/dev/null` without wasting time.
+- **Never Memorize Payloads:** The Vim capability payload isn't something to memorize. The engineering skill is identifying `vim` + `cap_setuid`, knowing GTFOBins holds the trigger syntax, and understanding *why* the Python runtime is exploited.
+- **The `find` Discipline:** When standard path assumptions fail (`/root/flag4.txt`), an engineer doesn't stop—they deploy `find / -name "flag4*" 2>/dev/null` to locate the artifact dynamically.
 
 ---
 
